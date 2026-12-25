@@ -1,0 +1,52 @@
+<?php
+require __DIR__.'/service-stubs.php';
+define('B_PROLOG_INCLUDED',true);
+require __DIR__.'/../site/local/modules/sportmatrix.shop/lib/favoriteservice.php';
+require __DIR__.'/../site/local/modules/sportmatrix.shop/lib/feedbackservice.php';
+use SportMatrix\Shop\FavoriteService as F;
+use SportMatrix\Shop\FavoriteTable as FT;
+use SportMatrix\Shop\FeedbackService as B;
+use SportMatrix\Shop\FeedbackTable as BT;
+function check($ok,$label){if(!$ok)throw new \RuntimeException('FAIL: '.$label);echo "OK: $label\n";}
+function reject(callable $fn,string $class,string $label){try{$fn();}catch(\Throwable $e){check(get_class($e)===$class,$label);return;}throw new \RuntimeException('Unexpected success: '.$label);}
+$a=new MockSession;$b=new MockSession;
+F::set(0,$a,1,true);F::set(0,$a,1,true);F::set(0,$a,2,true);
+check(F::ids(0,$a)===[1,2],'guest add is idempotent');
+check(F::ids(0,$b)===[],'guest sessions isolated');
+F::set(0,$a,2,false);check(F::ids(0,$a)===[1],'guest remove');
+F::set(5,$a,3,true);F::set(5,$a,3,true);
+check(F::ids(5,$b)===[3],'authenticated favorites persist across sessions');
+check(F::ids(6,$a)===[],'other account isolated');
+check(F::ids(5,$a)===[3]&&F::guestIds($a)===[1],'guest list not merged on GET');
+F::mergeGuest(5,$a);
+check(F::ids(5,$a)===[3,1]&&F::guestIds($a)===[],'explicit merge into current account then guest cleared');
+check(F::ids(6,$a)===[]&&F::ids(0,$a)===[],'after merge other user and logout guest do not see favorites');
+F::set(6,$b,3,true);F::set(5,$a,3,false);
+check(F::ids(6,$b)===[3]&&F::ids(5,$a)===[1],'remove scoped to current account');
+reject(fn()=>F::set(5,$a,9999,true),\DomainException::class,'invalid product rejected');
+F::set(0,$a,4,true);FT::$fail=true;
+reject(fn()=>F::mergeGuest(5,$a),\RuntimeException::class,'merge save failure');
+check(F::guestIds($a)===[4],'guest list retained on failure');
+FT::$fail=false;F::mergeGuest(5,$a);
+check(F::ids(5,$a)===[1,4],'retry merge succeeds');
+$c=new MockSession;
+for($i=1;$i<=100;$i++)F::set(0,$c,$i,true);
+reject(fn()=>F::set(0,$c,101,true),\DomainException::class,'guest list bounded');
+for($i=1;$i<=100;$i++)F::set(7,$c,$i,true);
+reject(fn()=>F::set(7,$c,101,true),\DomainException::class,'account list bounded');
+$c->values['SM24_FAVORITES_GUEST']=[105];reject(fn()=>F::mergeGuest(7,$c),\DomainException::class,'merge limit safe');
+check(F::guestIds($c)===[105],'over-limit guest list retained');
+$valid=['name'=>' Тест ','email'=>'student@example.test','message'=>"Учебное обращение\r\nстрока", 'consent'=>'Y','website'=>''];
+check(B::validate($valid)['MESSAGE']==="Учебное обращение\nстрока",'feedback normalizes newline and trims');
+foreach ([['name'=>[]],['name'=>str_repeat('я',81)],['email'=>'foo'],['email'=>"a@x.test\nb@x.test"],['message'=>'short'],['message'=>str_repeat('я',2001)],['message'=>"\0message count"],['consent'=>'N'],['website'=>'spam'],['name'=>"\xff"]] as $x)
+    reject(fn()=>B::validate(array_replace($valid,$x)),\DomainException::class,'feedback invalid '.key($x));
+check(BT::$rows===[],'invalid data not written');
+check(B::submit($valid,5,$a)===1,'feedback stored with ID');
+check(BT::$rows[0]['USER_ID']===5&&BT::$rows[0]['EMAIL']==='student@example.test','actor and data stored');
+reject(fn()=>B::submit($valid,5,$a),\DomainException::class,'feedback rate limit');
+check(count(BT::$rows)===1,'repeated submission not saved');
+$a->values['SM24_FEEDBACK_TIMES']=[time()-300,time()-200,time()-100];
+reject(fn()=>B::submit($valid,5,$a),\DomainException::class,'hourly rate limit');
+BT::$fail=true;reject(fn()=>B::submit($valid,0,$b),\RuntimeException::class,'save failure reported');
+check($b->get('SM24_FEEDBACK_TIMES')===null,'failed submission does not consume rate limit');
+echo "SERVICE TESTS OK\n";

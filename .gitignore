@@ -1,0 +1,39 @@
+# Runtime, licensed core, credentials, data
+/bitrix/
+/site/bitrix/
+/upload/
+/site/upload/
+/site/local/cache/
+**/managed_cache/
+**/stack_cache/
+**/php_interface/dbconn.php
+**/php_interface/after_connect.php
+**/.settings.php
+**/.settings_extra.php
+!/site/local/modules/sportmatrix.shop/.settings.php
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.log
+*.zip
+*.tar.gz
+backup-*/
+.install.lock
+*.pem
+*.key
+# Third-party presentation/media: do not redistribute unless licensed
+**/templates/sportmatrix/images/
+**/fonts/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.woff
+*.woff2
+# Local tooling
+__pycache__/
+.idea/
+.vscode/
+.DS_Store

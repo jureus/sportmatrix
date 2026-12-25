@@ -1,0 +1,127 @@
+No syntax errors detected in site/delivery/index.php
+No syntax errors detected in site/.top.menu.php
+No syntax errors detected in site/sportmatrix-admin/feedback/index.php
+No syntax errors detected in site/personal/cart/add/index.php
+No syntax errors detected in site/personal/cart/index.php
+No syntax errors detected in site/personal/logout/index.php
+No syntax errors detected in site/personal/order/payment/index.php
+No syntax errors detected in site/personal/order/make/index.php
+No syntax errors detected in site/personal/password/index.php
+No syntax errors detected in site/personal/register/index.php
+No syntax errors detected in site/personal/login/index.php
+No syntax errors detected in site/personal/index.php
+No syntax errors detected in site/personal/favorites/action/index.php
+No syntax errors detected in site/personal/favorites/index.php
+No syntax errors detected in site/promotions/index.php
+No syntax errors detected in site/contacts/send/index.php
+No syntax errors detected in site/contacts/index.php
+No syntax errors detected in site/articles/index.php
+No syntax errors detected in site/catalog/search/index.php
+No syntax errors detected in site/catalog/index.php
+No syntax errors detected in site/about/index.php
+No syntax errors detected in site/privacy/index.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lang/ru/install/index.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/feedbackservice.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/feedbacktable.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/favoriteservice.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/favoritetable.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/productcard.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/basketservice.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/formtoken.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/filters.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/catalog.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/lib/schema.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/include.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/install/version.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/install/index.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/.settings.php
+No syntax errors detected in site/local/modules/sportmatrix.shop/views/product-card.php
+No syntax errors detected in site/local/components/sportmatrix/catalog/.description.php
+No syntax errors detected in site/local/components/sportmatrix/catalog/templates/.default/template.php
+No syntax errors detected in site/local/components/sportmatrix/catalog/component.php
+No syntax errors detected in tests/services.php
+No syntax errors detected in tests/http-prolog.php
+No syntax errors detected in tests/template.php
+No syntax errors detected in tests/basket-http-prolog.php
+No syntax errors detected in tests/service-stubs.php
+No syntax errors detected in tests/basket-stubs.php
+No syntax errors detected in tests/basket.php
+OK: invalid positiveInt "0"
+OK: invalid positiveInt "-1"
+OK: invalid positiveInt "1.2"
+OK: invalid positiveInt "1e2"
+OK: invalid positiveInt []
+OK: invalid positiveInt null
+OK: invalid positiveInt true
+OK: invalid positiveInt "01"
+OK: invalid positiveInt "2147483648"
+OK: valid integer
+OK: quantity cap
+OK: simple ID and quantity only
+OK: FUSER and current site
+OK: selected SKU added, not parent
+OK: invalid selection 20,20,1
+OK: invalid selection 10,21,1
+OK: invalid selection 20,10,1
+OK: invalid selection 30,30,1
+OK: invalid selection 20,22,1
+OK: invalid selection 40,40,1
+OK: invalid selection 99,99,1
+OK: invalid selection 20,21,0
+OK: invalid selection 20,21,6
+OK: invalid selection never contacts provider
+OK: existing quantity included
+OK: available remaining quantity; delayed items excluded
+OK: provider rejects
+OK: provider rejection not saved
+OK: save failure reported
+OK: required module missing
+BASKET SERVICE TESTS OK
+OK: guest add is idempotent
+OK: guest sessions isolated
+OK: guest remove
+OK: authenticated favorites persist across sessions
+OK: other account isolated
+OK: guest list not merged on GET
+OK: explicit merge into current account then guest cleared
+OK: after merge other user and logout guest do not see favorites
+OK: remove scoped to current account
+OK: invalid product rejected
+OK: merge save failure
+OK: guest list retained on failure
+OK: retry merge succeeds
+OK: guest list bounded
+OK: account list bounded
+OK: merge limit safe
+OK: over-limit guest list retained
+OK: feedback normalizes newline and trims
+OK: feedback invalid name
+OK: feedback invalid name
+OK: feedback invalid email
+OK: feedback invalid email
+OK: feedback invalid message
+OK: feedback invalid message
+OK: feedback invalid message
+OK: feedback invalid consent
+OK: feedback invalid website
+OK: feedback invalid name
+OK: invalid data not written
+OK: feedback stored with ID
+OK: actor and data stored
+OK: feedback rate limit
+OK: repeated submission not saved
+OK: hourly rate limit
+OK: save failure reported
+OK: failed submission does not consume rate limit
+SERVICE TESTS OK
+OK: favorite form in card
+OK: favorite uses parent product ID
+OK: CSRF field without duplicated DOM ID
+OK: product name escaped
+OK: favorites page hides redundant add form
+OK: detail has separate basket/favorites forms
+OK: two separate CSRF fields no duplicate IDs
+OK: correct product ID retained
+TEMPLATE TESTS OK
+HTTP TESTS OK: GET 405, bad token 403, wrong SKU/invalid quantity rejected, price and FUSER override ignored, valid SKU saved by mock and fixed redirect.
+HTTP TESTS OK: GET and CSRF blocked, guest/account isolation and tampered identity, invalid forms rejected, feedback persisted by mock, public routes available, admin access and XSS escaping.

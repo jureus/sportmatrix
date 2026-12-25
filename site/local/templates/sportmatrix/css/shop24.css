@@ -1,0 +1,15 @@
+/* Isolated favorites, feedback and informational layout */
+.sm24-favorite-inline{display:inline-flex;margin:6px 6px 0 0}
+.sm24-favorite-inline .btn{min-height:44px}
+.sm24-favorite-row{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.sm24-favorite-remove{margin-top:9px}
+.sm24-info{max-width:780px}
+.sm24-info h2{margin-top:30px}
+.sm24-form{display:grid;gap:12px;max-width:680px}
+.sm24-form label{display:grid;gap:6px;text-transform:none;font-weight:500}
+.sm24-form input:not([type=checkbox]),.sm24-form textarea{padding:10px 12px;width:100%;border:1px solid #ccc;font:inherit}
+.sm24-form textarea{resize:vertical;min-height:140px}
+.sm24-form .sm24-consent{display:flex;align-items:flex-start;gap:7px;font-weight:400}
+.sm24-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.sm24-favorite-grid{gap:28px 20px}
+@media(max-width:600px){.sm24-favorite-inline .btn{white-space:normal}}

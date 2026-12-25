@@ -1,0 +1,6 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+use SportMatrix\Shop\Catalog;
+?>
+  <article class="product" data-category="<?= Catalog::esc($p['CATEGORY']) ?>"><a class="photo" href="<?= Catalog::esc(Catalog::productUrl($p)) ?>"><?php if($p['IMAGE']!==''): ?><img alt="<?= Catalog::esc($p['NAME']) ?>" decoding="async" loading="lazy" src="<?= Catalog::esc($p['IMAGE']) ?>"/><?php endif ?><span class="tag"><?= Catalog::esc($p['SECTION']) ?></span></a><p><?= Catalog::esc($p['BRAND']) ?></p><h3><a href="<?= Catalog::esc(Catalog::productUrl($p)) ?>"><?= Catalog::esc($p['NAME']) ?></a></h3><?php if(!empty($p['PROPERTY_PACKAGE_VALUE'])): ?><p><?= Catalog::esc($p['PROPERTY_PACKAGE_VALUE']) ?></p><?php endif ?><span class="sample"><?= Catalog::esc(Catalog::price($p['PRICE'],$p['FROM'])) ?></span><p><?= $p['AVAILABLE']?'В наличии (демо)':'Нет в наличии' ?></p><a class="btn outline" href="<?= Catalog::esc(Catalog::productUrl($p)) ?>">Подробнее</a><?php if($showFavorite??true): ?><form class="sm24-favorite-inline" action="/personal/favorites/action/" method="post"><?= \SportMatrix\Shop\FormToken::field() ?><input type="hidden" name="product_id" value="<?= (int)$p['ID'] ?>"><input type="hidden" name="operation" value="add"><button type="submit" class="btn outline">В избранное</button></form><?php endif ?></article>
+
